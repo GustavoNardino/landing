@@ -1,23 +1,364 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nome do Produto – Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {theme: {extend: {fontFamily: {sans: ['Inter', 'system-ui', 'sans-serif']}}}}
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .animate-marquee {
+            animation: marquee 30s linear infinite
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-marquee {
+                animation: none
+            }
+        }
+
+        details>summary {
+            list-style: none
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none
+        }
+
+        details[open] .chev {
+            transform: rotate(180deg)
+        }
+    </style>
 </head>
 
-<body>
-    <div class="content-center w-full border-1 items-center p-10">
-        <h1 class="text-3xl font-bold underline">
-            Hello world!
-        </h1>
-    </div>
-    <div class="content-center w-full border-1 items-center p-10">
-        <h2 class="text-2xl">
-            Primeiro merge
-        </h2>
-    </div>
+<body class="bg-neutral-950 font-sans text-neutral-300 antialiased">
+
+    <!-- NAVBAR (sticky) -->
+    <header class="sticky top-0 z-50 px-4 pt-4">
+        <nav
+            class="mx-auto flex max-w-6xl items-center justify-between rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-3 backdrop-blur">
+            <a href="#" class="flex items-center gap-2 font-semibold text-white">
+                <span class="inline-block h-5 w-5 rounded-full border-2 border-white"></span> Logo
+            </a>
+            <ul class="hidden items-center gap-6 text-sm md:flex">
+                <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
+                <li><a href="#como-funciona" class="hover:text-white">Como funciona</a></li>
+                <li><a href="#depoimentos" class="hover:text-white">Depoimentos</a></li>
+                <li><a href="#precos" class="hover:text-white">Preços</a></li>
+                <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+            </ul>
+            <a href="#precos"
+                class="rounded-md bg-white px-4 py-1.5 text-sm font-medium text-black hover:bg-neutral-200">Começar</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2 md:py-28">
+            <div>
+                <!-- Prova social -->
+                <div
+                    class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-neutral-900 py-1 pl-1 pr-4 text-xs">
+                    <span class="flex -space-x-2">
+                        <span class="h-6 w-6 rounded-full border-2 border-neutral-900 bg-neutral-500"></span>
+                        <span class="h-6 w-6 rounded-full border-2 border-neutral-900 bg-neutral-400"></span>
+                    </span>
+                    +1.200 usuários ativos
+                </div>
+                <!-- Problema / o que você vende -->
+                <h1 class="text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">Título que
+                    resolve o problema do seu cliente</h1>
+                <p class="mt-5 max-w-md text-neutral-400">Explique em uma ou duas frases o que o produto faz e para quem
+                    ele serve, de forma clara.</p>
+                <!-- CTAs -->
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#precos"
+                        class="rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black hover:bg-neutral-200">CTA
+                        principal</a>
+                    <a href="#como-funciona"
+                        class="rounded-full border border-white/20 px-6 py-2.5 text-sm font-medium text-white hover:bg-white/5">CTA
+                        secundário</a>
+                </div>
+            </div>
+            <!-- Vídeo ou screenshot do produto -->
+            <div
+                class="flex aspect-video items-center justify-center rounded-2xl border border-white/10 bg-neutral-900 text-sm text-neutral-500">
+                Vídeo ou screenshot do produto
+            </div>
+        </section>
+
+        <!-- PARCEIROS -->
+        <section class="mx-auto flex max-w-6xl items-center gap-6 px-4 py-8">
+            <p class="w-28 shrink-0 text-xs text-neutral-400">Usado por funcionários de:</p>
+            <div
+                class="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <div class="animate-marquee flex w-max gap-10 text-black">
+                    <!-- Substitua os círculos pelos logos (repita o bloco para o loop) -->
+                    <div class="flex gap-10">
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">def</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                    </div>
+                    <div class="flex gap-10" aria-hidden="true">
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">def</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                        <span class="h-10 w-10 rounded-full bg-white">abc</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFÍCIOS (bento) — foco no que ajuda o usuário, não nas features -->
+        <section id="servicos" class="mx-auto max-w-6xl px-4 py-20">
+            <h2 class="text-center text-2xl font-semibold text-white">Benefícios</h2>
+            <div class="mt-10 grid gap-4 md:grid-cols-6">
+                <article class="rounded-2xl border border-white/10 bg-neutral-900 p-6 md:col-span-2 md:h-48">
+                    <h3 class="font-medium text-white">Benefício 1</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Como isso ajuda o usuário.</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-neutral-900 p-6 md:col-span-2 md:h-48">
+                    <h3 class="font-medium text-white">Benefício 2</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Como isso ajuda o usuário.</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-neutral-900 p-6 md:col-span-2 md:h-48">
+                    <h3 class="font-medium text-white">Benefício 3</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Como isso ajuda o usuário.</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-neutral-900 p-6 md:col-span-2 md:h-48">
+                    <h3 class="font-medium text-white">Benefício 4</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Como isso ajuda o usuário.</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-neutral-900 p-6 md:col-span-2 md:h-48">
+                    <h3 class="font-medium text-white">Benefício 5</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Como isso ajuda o usuário.</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-neutral-900 p-6 md:col-span-2 md:h-48">
+                    <h3 class="font-medium text-white">Benefício 6</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Como isso ajuda o usuário.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA — 3 passos -->
+        <section id="como-funciona" class="mx-auto max-w-6xl px-4 py-20">
+            <h2 class="text-center text-2xl font-semibold text-white">Como funciona</h2>
+            <ol class="mt-10 grid gap-4 md:grid-cols-3">
+                <li class="rounded-2xl border border-white/10 bg-neutral-900 p-6">
+                    <span class="text-sm text-neutral-500">Passo 1</span>
+                    <h3 class="mt-2 font-medium text-white">Crie sua conta</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Descreva o primeiro passo.</p>
+                </li>
+                <li class="rounded-2xl border border-white/10 bg-neutral-900 p-6">
+                    <span class="text-sm text-neutral-500">Passo 2</span>
+                    <h3 class="mt-2 font-medium text-white">Configure</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Descreva o segundo passo.</p>
+                </li>
+                <li class="rounded-2xl border border-white/10 bg-neutral-900 p-6">
+                    <span class="text-sm text-neutral-500">Passo 3</span>
+                    <h3 class="mt-2 font-medium text-white">Veja os resultados</h3>
+                    <p class="mt-2 text-sm text-neutral-400">Descreva o terceiro passo.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- PREÇOS — plano do meio destacado, CTA em todos -->
+        <section id="precos" class="mx-auto max-w-6xl px-4 py-20">
+            <h2 class="text-center text-2xl font-semibold text-white">Preços: por que comprar / como ajuda</h2>
+            <div class="mx-auto mt-12 grid max-w-4xl items-center gap-4 md:grid-cols-3">
+                <!-- Starter -->
+                <div class="rounded-2xl border border-white/10 bg-neutral-900 p-6">
+                    <p class="text-xs text-neutral-400">Starter</p>
+                    <p class="mt-4 text-xl font-semibold text-white">R$100<span
+                            class="text-sm font-normal text-neutral-400">/mês</span></p>
+                    <a href="#"
+                        class="mt-4 block rounded-md bg-white py-2 text-center text-sm font-medium text-black hover:bg-neutral-200">Escolher
+                        plano</a>
+                    <ul class="mt-6 space-y-2 text-xs text-neutral-400">
+                        <li>• Recurso 1</li>
+                        <li>• Recurso 2</li>
+                        <li>• Recurso 3</li>
+                        <li>• Recurso 4</li>
+                        <li>• Recurso 5</li>
+                    </ul>
+                </div>
+                <!-- Pro (destaque) -->
+                <div class="rounded-2xl border border-white/30 bg-neutral-800 p-6 md:py-9">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-neutral-300">Pro</p>
+                        <span class="rounded bg-white px-2 py-0.5 text-[10px] font-medium text-black">Mais
+                            popular</span>
+                    </div>
+                    <p class="mt-4 text-xl font-semibold text-white">R$200<span
+                            class="text-sm font-normal text-neutral-400">/mês</span></p>
+                    <a href="#"
+                        class="mt-4 block rounded-md bg-white py-2 text-center text-sm font-medium text-black hover:bg-neutral-200">Escolher
+                        plano</a>
+                    <ul class="mt-6 space-y-2 text-xs text-neutral-300">
+                        <li class="text-neutral-500">Tudo do Starter, mais:</li>
+                        <li>• Recurso 1</li>
+                        <li>• Recurso 2</li>
+                        <li>• Recurso 3</li>
+                        <li>• Recurso 4</li>
+                        <li>• Recurso 5</li>
+                    </ul>
+                </div>
+                <!-- Advanced -->
+                <div class="rounded-2xl border border-white/10 bg-neutral-900 p-6">
+                    <p class="text-xs text-neutral-400">Advanced</p>
+                    <p class="mt-4 text-xl font-semibold text-white">R$300<span
+                            class="text-sm font-normal text-neutral-400">/mês</span></p>
+                    <a href="#"
+                        class="mt-4 block rounded-md bg-white py-2 text-center text-sm font-medium text-black hover:bg-neutral-200">Escolher
+                        plano</a>
+                    <ul class="mt-6 space-y-2 text-xs text-neutral-400">
+                        <li class="text-neutral-500">Tudo do Pro, mais:</li>
+                        <li>• Recurso 1</li>
+                        <li>• Recurso 2</li>
+                        <li>• Recurso 3</li>
+                        <li>• Recurso 4</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPOIMENTOS — logo abaixo dos preços, carrossel horizontal -->
+        <section id="depoimentos" class="py-20">
+            <h2 class="text-center text-2xl font-semibold text-white">Amado por pessoas no mundo todo</h2>
+            <div class="mx-auto mt-10 flex max-w-6xl snap-x gap-4 overflow-x-auto px-4 pb-4">
+                <!-- Copie o card quantas vezes quiser: quanto mais depoimentos, melhor -->
+                <figure class="w-72 shrink-0 snap-start rounded-2xl border border-white/10 bg-neutral-900 p-5">
+                    <div class="flex items-center gap-3"><span class="h-8 w-8 rounded-full bg-white"></span><span
+                            class="text-sm text-white">Nome</span></div>
+                    <p class="mt-2 text-sm text-yellow-400" aria-label="5 estrelas">★★★★★</p>
+                    <blockquote class="mt-3 text-sm text-neutral-400">Depoimento curto de um cliente satisfeito.
+                    </blockquote>
+                </figure>
+                <figure class="w-72 shrink-0 snap-start rounded-2xl border border-white/10 bg-neutral-900 p-5">
+                    <div class="flex items-center gap-3"><span class="h-8 w-8 rounded-full bg-white"></span><span
+                            class="text-sm text-white">Nome</span></div>
+                    <p class="mt-2 text-sm text-yellow-400" aria-label="5 estrelas">★★★★★</p>
+                    <blockquote class="mt-3 text-sm text-neutral-400">Depoimento curto de um cliente satisfeito.
+                    </blockquote>
+                </figure>
+                <figure class="w-72 shrink-0 snap-start rounded-2xl border border-white/10 bg-neutral-900 p-5">
+                    <div class="flex items-center gap-3"><span class="h-8 w-8 rounded-full bg-white"></span><span
+                            class="text-sm text-white">Nome</span></div>
+                    <p class="mt-2 text-sm text-yellow-400" aria-label="5 estrelas">★★★★★</p>
+                    <blockquote class="mt-3 text-sm text-neutral-400">Depoimento curto de um cliente satisfeito.
+                    </blockquote>
+                </figure>
+                <figure class="w-72 shrink-0 snap-start rounded-2xl border border-white/10 bg-neutral-900 p-5">
+                    <div class="flex items-center gap-3"><span class="h-8 w-8 rounded-full bg-white"></span><span
+                            class="text-sm text-white">Nome</span></div>
+                    <p class="mt-2 text-sm text-yellow-400" aria-label="5 estrelas">★★★★★</p>
+                    <blockquote class="mt-3 text-sm text-neutral-400">Depoimento curto de um cliente satisfeito.
+                    </blockquote>
+                </figure>
+            </div>
+        </section>
+
+        <!-- FAQ — responda objeções (cancelamento, reembolso) -->
+        <section id="faq" class="mx-auto max-w-2xl px-4 py-20">
+            <h2 class="text-center text-2xl font-semibold text-white">Perguntas frequentes</h2>
+            <div class="mt-10 space-y-3">
+                <details class="group rounded-lg border border-white/10 bg-neutral-900 px-4 py-3">
+                    <summary class="flex cursor-pointer items-center justify-between text-sm text-white">Posso cancelar
+                        quando quiser? <span class="chev transition">⌄</span></summary>
+                    <p class="mt-3 text-sm text-neutral-400">Resposta da pergunta 1.</p>
+                </details>
+                <details class="group rounded-lg border border-white/10 bg-neutral-900 px-4 py-3">
+                    <summary class="flex cursor-pointer items-center justify-between text-sm text-white">Como funciona o
+                        reembolso? <span class="chev transition">⌄</span></summary>
+                    <p class="mt-3 text-sm text-neutral-400">Resposta da pergunta 2.</p>
+                </details>
+                <details class="group rounded-lg border border-white/10 bg-neutral-900 px-4 py-3">
+                    <summary class="flex cursor-pointer items-center justify-between text-sm text-white">Pergunta 3
+                        <span class="chev transition">⌄</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-neutral-400">Resposta da pergunta 3.</p>
+                </details>
+                <details class="group rounded-lg border border-white/10 bg-neutral-900 px-4 py-3">
+                    <summary class="flex cursor-pointer items-center justify-between text-sm text-white">Pergunta 4
+                        <span class="chev transition">⌄</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-neutral-400">Resposta da pergunta 4.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- CTA FINAL — destaque -->
+        <section class="mx-auto max-w-4xl px-4 py-12">
+            <div class="rounded-2xl bg-neutral-700 px-6 py-16 text-center">
+                <h2 class="text-2xl font-semibold text-white">Pronto para começar?</h2>
+                <p class="mx-auto mt-3 max-w-md text-sm text-neutral-300">Uma frase final reforçando o benefício
+                    principal.</p>
+                <a href="#precos"
+                    class="mt-8 inline-block rounded-full bg-white px-8 py-3 text-sm font-medium text-black hover:bg-neutral-200">Começar
+                    agora</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mx-auto mt-16 max-w-6xl px-4 pb-10">
+        <div class="grid gap-8 border-t border-white/10 pt-10 md:grid-cols-4">
+            <div>
+                <p class="font-semibold text-white">Logo</p>
+                <p class="mt-3 max-w-[14rem] text-xs text-neutral-500">Descrição curta da empresa.</p>
+            </div>
+            <nav aria-label="Menu">
+                <p class="text-xs font-medium text-white">Menu</p>
+                <ul class="mt-3 space-y-2 text-xs text-neutral-400">
+                    <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
+                    <li><a href="#precos" class="hover:text-white">Preços</a></li>
+                    <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Legal">
+                <p class="text-xs font-medium text-white">Legal</p>
+                <ul class="mt-3 space-y-2 text-xs text-neutral-400">
+                    <li><a href="#" class="hover:text-white">Termos de uso</a></li>
+                    <li><a href="#" class="hover:text-white">Política de privacidade</a></li>
+                </ul>
+            </nav>
+            <form onsubmit="return false" class="space-y-2">
+                <label for="news" class="text-xs font-medium text-white">Newsletter</label>
+                <input id="news" type="email" placeholder="seu@email.com"
+                    class="w-full rounded-md border border-white/10 bg-neutral-900 px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/40" />
+                <button
+                    class="w-full rounded-md bg-neutral-600 py-2 text-xs font-medium text-white hover:bg-neutral-500">Assinar</button>
+            </form>
+        </div>
+        <div class="mt-10 flex flex-col items-center justify-between gap-3 text-xs text-neutral-500 md:flex-row">
+            <p>© 2026 Nome da empresa. Todos os direitos reservados.</p>
+            <p class="flex gap-4"><a href="#" class="hover:text-white">Instagram</a><a href="#"
+                    class="hover:text-white">LinkedIn</a><a href="#" class="hover:text-white">GitHub</a></p>
+        </div>
+    </footer>
 </body>
 
 </html>
